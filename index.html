@@ -68,98 +68,110 @@ body.is-loading .product-grid .pc {
   visibility: hidden;
 }
 
-/* Page Loader / Branded Splash Screen */
+/* Page Loader / Branded Splash Screen (Distinct Mobile & Desktop Views) */
 #pageLoader {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 99999;
   background: #001833;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
   overflow: hidden;
-  transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
 #pageLoader.hide {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(1.03);
 }
 
-.pl-media {
+.pl-bg-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  pointer-events: none;
 }
 
 .pl-bg-blur {
   position: absolute;
-  inset: -24px;
-  width: calc(100% + 48px);
-  height: calc(100% + 48px);
+  inset: -28px;
+  width: calc(100% + 56px);
+  height: calc(100% + 56px);
   object-fit: cover;
-  object-position: center 30%;
-  filter: blur(26px) brightness(0.42) saturate(1.15);
-  transform: scale(1.08);
-}
-
-.pl-photo {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  animation: plKenBurns 6s ease-out forwards;
-}
-
-@media (min-width: 769px) {
-  .pl-photo {
-    max-width: 620px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  }
+  object-position: center;
+  filter: blur(28px) brightness(0.32) saturate(1.15);
+  transform: scale(1.06);
 }
 
 .pl-scrim {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    to top,
-    rgba(0, 20, 44, 0.96) 0%,
-    rgba(0, 32, 68, 0.84) 28%,
-    rgba(0, 32, 68, 0.22) 58%,
-    rgba(0, 20, 44, 0.45) 100%
-  );
+  background: radial-gradient(circle at 50% 35%, rgba(0, 51, 102, 0.35), rgba(0, 18, 40, 0.92));
 }
 
-.pl-top {
+/* Mobile-First (Phone View): Clean stacked layout, ZERO image over-zoom */
+.pl-shell {
   position: relative;
-  z-index: 3;
-  padding-top: max(28px, env(safe-area-inset-top));
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  animation: plFadeUp 0.5s ease-out both;
+}
+
+.pl-photo-frame {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pl-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 44dvh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.pl-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
 }
 
 .pl-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(0, 24, 51, 0.62);
+  background: rgba(0, 24, 51, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
@@ -172,64 +184,51 @@ body.is-loading .product-grid .pc {
   animation: plPulse 1.5s ease-in-out infinite;
 }
 
-.pl-content {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  max-width: 520px;
-  padding: 0 24px max(38px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-}
-
 .pl-logo {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(2.4rem, 7vw, 3.4rem);
-  letter-spacing: 4px;
+  font-size: 2.35rem;
+  letter-spacing: 3.5px;
   line-height: 1;
   background: linear-gradient(135deg, #FFFFFF 35%, #00E5C7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 2px;
+  margin-top: 2px;
 }
 
 .pl-tagline {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.88rem;
   font-weight: 400;
-  max-width: 400px;
-  line-height: 1.45;
+  max-width: 340px;
+  line-height: 1.4;
 }
 
 .pl-badges {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin: 4px 0 8px;
+  gap: 6px;
+  margin: 2px 0 4px;
 }
 
 .pl-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: #E6FFFA;
   background: rgba(0, 191, 165, 0.18);
   border: 1px solid rgba(0, 191, 165, 0.42);
-  padding: 4px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 
 .pl-progress-wrap {
   width: 100%;
-  max-width: 280px;
+  max-width: 260px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 .pl-bar {
@@ -249,14 +248,14 @@ body.is-loading .product-grid .pc {
 }
 
 .pl-status {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.76);
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
 }
 
 .pl-enter-btn {
-  margin-top: 8px;
+  margin-top: 6px;
   padding: 11px 28px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.26);
@@ -276,9 +275,60 @@ body.is-loading .product-grid .pc {
   box-shadow: 0 14px 30px rgba(0, 191, 165, 0.48);
 }
 
-@keyframes plKenBurns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.07); }
+/* Computer / Desktop View: Horizontal 2-column cinematic showcase */
+@media (min-width: 769px) {
+  .pl-shell {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 44px;
+    padding: 32px;
+    border-radius: 28px;
+    background: rgba(0, 24, 51, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    text-align: left;
+  }
+
+  .pl-photo {
+    max-height: 68vh;
+    max-width: 400px;
+    border-radius: 22px;
+  }
+
+  .pl-content {
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .pl-logo {
+    font-size: 3.4rem;
+    letter-spacing: 4px;
+  }
+
+  .pl-tagline {
+    font-size: 1rem;
+    max-width: 420px;
+  }
+
+  .pl-badges {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .pl-progress-wrap {
+    align-items: flex-start;
+    max-width: 320px;
+  }
+}
+
+@keyframes plFadeUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes plPulse {
@@ -287,7 +337,7 @@ body.is-loading .product-grid .pc {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pl-photo, .pl-dot {
+  .pl-shell, .pl-dot {
     animation: none;
   }
   #pageLoader {
@@ -2541,27 +2591,29 @@ footer {
 <body>
   
   <div id="pageLoader" role="dialog" aria-label="WD Tech Solutions Loading">
-    <div class="pl-media" aria-hidden="true">
+    <div class="pl-bg-layer" aria-hidden="true">
       <img class="pl-bg-blur" src="./assets/images/banners/wd-tech-splash-welcome.webp" alt="" decoding="async">
-      <img class="pl-photo" src="./assets/images/banners/wd-tech-splash-welcome.webp" alt="WD Tech Solutions Dar es Salaam" fetchpriority="high" decoding="async">
       <div class="pl-scrim"></div>
     </div>
-    <div class="pl-top">
-      <div class="pl-pill"><span class="pl-dot"></span> Dar es Salaam · Original Tech</div>
-    </div>
-    <div class="pl-content">
-      <div class="pl-logo">WD TECH SOLUTIONS</div>
-      <p class="pl-tagline">Duka la kuaminika la simu original — iPhone, Samsung &amp; Google Pixel kwa wateja wa ndani na kimataifa.</p>
-      <div class="pl-badges">
-        <span class="pl-badge">Full Box &amp; Used Clean</span>
-        <span class="pl-badge">Mkopo &amp; Top-Up</span>
-        <span class="pl-badge">Simu 188+</span>
+    <div class="pl-shell">
+      <div class="pl-photo-frame">
+        <img class="pl-photo" src="./assets/images/banners/wd-tech-splash-welcome.webp" alt="WD Tech Solutions Dar es Salaam" fetchpriority="high" decoding="async">
       </div>
-      <div class="pl-progress-wrap">
-        <div class="pl-bar"><div class="pl-bar-fill" id="plBarFill"></div></div>
-        <div class="pl-status" id="plStatus" role="status" aria-live="polite">Inapakia katalogi ya WD Tech... 0%</div>
+      <div class="pl-content">
+        <div class="pl-pill"><span class="pl-dot"></span> Dar es Salaam · Original Tech</div>
+        <div class="pl-logo">WD TECH SOLUTIONS</div>
+        <p class="pl-tagline">Duka la kuaminika la simu original — iPhone, Samsung &amp; Google Pixel kwa wateja wa ndani na kimataifa.</p>
+        <div class="pl-badges">
+          <span class="pl-badge">Full Box &amp; Used Clean</span>
+          <span class="pl-badge">Mkopo &amp; Top-Up</span>
+          <span class="pl-badge">Simu 188+</span>
+        </div>
+        <div class="pl-progress-wrap">
+          <div class="pl-bar"><div class="pl-bar-fill" id="plBarFill"></div></div>
+          <div class="pl-status" id="plStatus" role="status" aria-live="polite">Inapakia katalogi ya WD Tech... 0%</div>
+        </div>
+        <button type="button" class="pl-enter-btn" onclick="dismissPageLoader()">Ingia Dukani →</button>
       </div>
-      <button type="button" class="pl-enter-btn" onclick="dismissPageLoader()">Ingia Dukani →</button>
     </div>
   </div>
   
