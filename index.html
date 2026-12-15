@@ -69,10 +69,18 @@ body.is-loading .product-grid .pc {
 }
 
 /* Page Loader / Branded Splash Screen (Distinct Mobile & Desktop Views) */
+body.is-loading {
+  overflow: hidden;
+}
+
 #pageLoader {
   position: fixed;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  zoom: 1.25;
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
   z-index: 99999;
@@ -80,7 +88,7 @@ body.is-loading .product-grid .pc {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+  padding: max(18px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
   overflow: hidden;
   transition: opacity 0.55s ease, visibility 0.55s ease;
 }
